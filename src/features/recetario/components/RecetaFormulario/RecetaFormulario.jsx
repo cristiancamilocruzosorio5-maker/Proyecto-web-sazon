@@ -13,6 +13,7 @@ const emptyValues = {
 
 function RecetaFormulario({ initialValues, isLoading, onSubmit, submitLabel }) {
   const [values, setValues] = useState(() => ({ ...emptyValues, ...initialValues }))
+  const defaultSubmitLabel = values.estado === 'publicada' ? 'Publicar receta' : 'Guardar borrador'
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -135,7 +136,7 @@ function RecetaFormulario({ initialValues, isLoading, onSubmit, submitLabel }) {
       </fieldset>
 
       <button className={styles.submitButton} disabled={isLoading} type="submit">
-        {isLoading ? 'Guardando...' : submitLabel}
+        {isLoading ? 'Guardando...' : submitLabel || defaultSubmitLabel}
       </button>
     </form>
   )
