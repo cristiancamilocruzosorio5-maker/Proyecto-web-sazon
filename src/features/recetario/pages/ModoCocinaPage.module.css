@@ -1,0 +1,212 @@
+.pagina {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-md);
+}
+
+.encabezado {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.encabezado h1,
+.encabezado p {
+  overflow-wrap: anywhere;
+}
+
+.encabezado p,
+.contador {
+  color: var(--color-text-muted);
+}
+
+.experiencia {
+  display: grid;
+  gap: var(--space-lg);
+  width: 100%;
+  min-width: 0;
+}
+
+.progreso {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  width: 100%;
+  list-style: none;
+}
+
+.indicador {
+  display: grid;
+  place-items: center;
+  color: var(--color-bg-secondary);
+}
+
+.indicador.completado {
+  color: var(--color-primary);
+}
+
+.indicador.en-curso {
+  color: var(--color-accent);
+}
+
+.indicador.pendiente {
+  color: var(--color-bg-secondary);
+}
+
+.viñeta {
+  display: block;
+  width: var(--space-md);
+  height: var(--space-md);
+  background-color: currentColor;
+  border-radius: var(--radius-full);
+}
+
+.indicador.en-curso .viñeta {
+  width: var(--space-lg);
+  height: var(--space-lg);
+  outline: var(--space-xs) solid var(--color-bg-secondary);
+}
+
+.tarjetaPaso,
+.tarjetaFinal,
+.estado,
+.estadoError {
+  display: grid;
+  align-content: center;
+  gap: var(--space-md);
+  min-height: calc(var(--space-2xl) * 3);
+  padding: var(--space-lg);
+  overflow-wrap: anywhere;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.descripcionPaso {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.5;
+}
+
+.estadoError {
+  color: var(--color-danger);
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.boton {
+  min-width: 0;
+  min-height: calc(var(--space-2xl) + var(--space-md));
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  touch-action: manipulation;
+}
+
+.botonSiguiente {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+.boton:hover:not(:disabled) {
+  color: var(--color-surface);
+  background-color: var(--color-green-night);
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.enlace {
+  justify-self: start;
+  padding-block: var(--space-sm);
+}
+
+.soloLectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 768px) {
+  .pagina {
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+  }
+
+  .experiencia {
+    gap: var(--space-xl);
+    justify-items: center;
+  }
+
+  .progreso {
+    gap: var(--space-lg);
+  }
+
+  .tarjetaPaso,
+  .tarjetaFinal {
+    width: 100%;
+    min-height: calc(var(--space-2xl) * 4);
+    padding: var(--space-xl);
+  }
+
+  .descripcionPaso {
+    font-size: var(--text-2xl);
+  }
+
+  .controles {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pagina {
+    padding: var(--space-xl);
+  }
+
+  .experiencia {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+  }
+
+  .progreso {
+    grid-column: 1 / -1;
+  }
+
+  .tarjetaPaso,
+  .tarjetaFinal {
+    grid-column: 1 / -1;
+  }
+
+  .controles {
+    grid-column: 1 / -1;
+    max-width: 40rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pagina {
+    padding: var(--space-2xl);
+  }
+
+  .tarjetaPaso,
+  .tarjetaFinal {
+    min-height: calc(var(--space-2xl) * 5);
+    padding: var(--space-2xl);
+  }
+}
