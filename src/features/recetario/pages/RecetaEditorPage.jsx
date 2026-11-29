@@ -34,7 +34,7 @@ function RecetaEditorPage() {
           initialValues={receta}
           isLoading={isLoading}
           onSubmit={handleSubmit}
-          submitLabel={isEditing ? 'Guardar cambios' : 'Guardar borrador'}
+          submitLabel={isEditing ? 'Guardar cambios' : undefined}
         />
       )}
     </section>
