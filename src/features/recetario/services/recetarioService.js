@@ -10,4 +10,14 @@ export const recetarioService = {
       throw error
     }
   },
+
+  async createReceta(receta) {
+    try {
+      const response = await axiosClient.post('/recetario', receta)
+      return response.data
+    } catch (error) {
+      console.error('Error creando receta', error)
+      throw error
+    }
+  },
 }
