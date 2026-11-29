@@ -1,16 +1,207 @@
 .module {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-lg);
 }
 
 .module p {
   color: var(--color-text-muted);
 }
 
-.placeholderCard {
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.header p {
   margin-top: var(--space-sm);
+}
+
+.addButton,
+.cancelButton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.addButton {
+  flex-shrink: 0;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.addButton:hover:not(:disabled) {
+  background: var(--color-green-night);
+}
+
+.addButton span {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.addButton:disabled,
+.cancelButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.placeholderCard {
   background: var(--color-surface);
   border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
+}
+
+.overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: rgb(0 0 0 / 55%);
+  padding: var(--space-md);
+}
+
+.dialog {
+  width: min(100%, 42rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-lg);
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.dialogHeader p {
+  margin-top: var(--space-xs);
+}
+
+.closeButton {
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.form label {
+  display: grid;
+  gap: var(--space-xs);
+  color: var(--color-green-night);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-header-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  padding: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+
+.form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.fullWidth,
+.errorMessage,
+.formActions {
+  grid-column: 1 / -1;
+}
+
+.errorMessage {
+  color: var(--color-danger) !important;
+}
+
+.successMessage {
+  border-left: 4px solid var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.cancelButton {
+  border: 1px solid var(--color-header-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .fullWidth,
+  .errorMessage,
+  .formActions {
+    grid-column: auto;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
 }
