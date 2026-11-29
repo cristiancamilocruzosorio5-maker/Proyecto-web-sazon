@@ -8,6 +8,7 @@ const emptyValues = {
   tiempoCoccion: '',
   porciones: '',
   dificultad: '',
+  estado: 'borrador',
 }
 
 function RecetaFormulario({ initialValues, isLoading, onSubmit, submitLabel }) {
@@ -113,6 +114,20 @@ function RecetaFormulario({ initialValues, isLoading, onSubmit, submitLabel }) {
                 <option value="facil">Fácil</option>
                 <option value="media">Media</option>
                 <option value="dificil">Difícil</option>
+              </select>
+            </div>
+
+            <div className={styles.campo}>
+              <label htmlFor="estado">Estado de publicación</label>
+              <select
+                id="estado"
+                name="estado"
+                onChange={handleChange}
+                required
+                value={values.estado}
+              >
+                <option value="borrador">Borrador</option>
+                <option value="publicada">Publicada</option>
               </select>
             </div>
           </div>
