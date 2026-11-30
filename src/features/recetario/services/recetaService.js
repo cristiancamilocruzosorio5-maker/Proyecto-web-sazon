@@ -2,6 +2,11 @@ import axiosClient from '@/core/api/axiosClient'
 import { validarEstado } from '@/features/recetario/utils/validarEstado'
 
 export const recetaServicio = {
+  async obtenerRecetas(params = {}) {
+    const response = await axiosClient.get('/recetas', { params })
+    return response.data
+  },
+
   async obtenerReceta(id) {
     const response = await axiosClient.get(`/recetas/${id}`)
     return response.data
