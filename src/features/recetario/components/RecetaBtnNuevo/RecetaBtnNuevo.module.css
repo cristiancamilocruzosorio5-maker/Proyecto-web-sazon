@@ -1,0 +1,23 @@
+.receta-btn-nuevo {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  transition: background-color var(--transition-fast);
+}
+
+.receta-btn-nuevo:hover {
+  background: var(--color-green-night);
+}
+
+.receta-btn-nuevo span {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
