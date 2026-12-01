@@ -24,13 +24,42 @@ function RecetaDetallePage() {
 
   const titulo = receta.nombre || receta.titulo || 'Detalle de receta'
   const descripcion = receta.descripcion || receta.resumen
+  const ingredientes = Array.isArray(receta.ingredientes) ? receta.ingredientes : []
+  const pasos = Array.isArray(receta.pasos) ? receta.pasos : []
 
   return (
     <article className={styles.detalle}>
-      <header className={styles.encabezado}>
+      <div className={styles.encabezado}>
         <h1>{titulo}</h1>
         {descripcion ? <p>{descripcion}</p> : null}
-      </header>
+        <p>Estado: {receta.estadoPublicacion || 'Sin publicar'}</p>
+      </div>
+      <section className={styles.seccion}>
+        <h2>Ingredientes</h2>
+        {ingredientes.length > 0 ? (
+          <ul>
+            {ingredientes.map((ingrediente, indice) => (
+              <li key={`${indice}-${ingrediente}`}>{ingrediente}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>Esta receta aún no tiene ingredientes.</p>
+        )}
+      </section>
+      <section className={styles.seccion}>
+        <h2>Preparación</h2>
+        {pasos.length > 0 ? (
+          <ol>
+            {pasos.map((paso, indice) => (
+              <li key={paso.numero || indice}>
+                {typeof paso === 'string' ? paso : paso.descripcion}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p>Esta receta aún no tiene pasos de preparación.</p>
+        )}
+      </section>
       <Link className={styles.botonCocina} to={`/recetas/${encodeURIComponent(id)}/cocina`}>
         Iniciar modo cocina
       </Link>
