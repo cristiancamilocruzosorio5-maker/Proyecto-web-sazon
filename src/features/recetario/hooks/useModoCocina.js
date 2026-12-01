@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { recetaServicio } from '@/features/recetario/services/recetarioService'
+import { recetaServicio } from '@/features/recetario/services/recetaService'
 
 function useModoCocina(id) {
   const [resultado, setResultado] = useState(null)

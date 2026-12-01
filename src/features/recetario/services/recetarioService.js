@@ -1,25 +1,9 @@
-import axiosClient from '@/core/api/axiosClient'
-
-export const recetaServicio = {
-  async buscarPorId(id) {
-    try {
-      const response = await axiosClient.get(`/recetario/${encodeURIComponent(id)}`)
-      return response.data
-    } catch (error) {
-      console.error('Error consultando receta', error)
-      throw error
-    }
-  },
-}
+import { recetaServicio } from './recetaService'
 
 export const recetarioService = {
-  async getRecetas(params = {}) {
-    try {
-      const response = await axiosClient.get('/recetario', { params })
-      return response.data
-    } catch (error) {
-      console.error('Error consultando recetario', error)
-      throw error
-    }
+  getRecetas(params = {}) {
+    return recetaServicio.listar(params)
   },
 }
+
+export { recetaService, recetaServicio } from './recetaService'
