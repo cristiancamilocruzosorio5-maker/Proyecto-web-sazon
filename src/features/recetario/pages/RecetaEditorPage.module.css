@@ -1,15 +1,22 @@
-.pagina {
+.editor {
   display: grid;
   gap: var(--space-lg);
+  width: min(100%, 54rem);
+  margin-inline: auto;
 }
 
-.encabezado {
+.editor header {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
 }
 
-.encabezado p {
+.editor header p {
   color: var(--color-text-muted);
+}
+
+.backLink {
+  width: fit-content;
+  font-weight: 700;
 }
 
 .formulario {
@@ -17,62 +24,8 @@
   gap: var(--space-md);
 }
 
-.campo {
-  display: grid;
-  gap: var(--space-xs);
-}
-
-.campo label,
-.ingredientes legend {
-  color: var(--color-green-night);
-  font-weight: 700;
-}
-
-.campo input,
-.campo select {
-  width: 100%;
-  min-width: 0;
-  min-height: calc(var(--space-2xl) + var(--space-md));
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-bg-secondary);
-  border-radius: var(--radius-sm);
-}
-
-.ingredientes {
-  display: grid;
-  gap: var(--space-md);
-  min-width: 0;
-  padding: var(--space-md);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-bg-secondary);
-  border-radius: var(--radius-md);
-}
-
-.filaIngrediente {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-sm);
-}
-
-.botonSecundario {
-  min-height: calc(var(--space-2xl) + var(--space-md));
-  padding: var(--space-sm) var(--space-md);
-  color: var(--color-primary);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
-}
-
-.botonSecundario:hover {
-  color: var(--color-surface);
-  background-color: var(--color-green-night);
-}
-
 .botonGuardar {
   justify-self: start;
-  min-height: calc(var(--space-2xl) + var(--space-md));
   padding: var(--space-sm) var(--space-md);
   color: var(--color-surface);
   background-color: var(--color-primary);
@@ -103,22 +56,8 @@
   padding-left: var(--space-lg);
 }
 
-.vistaPrevia ul {
-  display: grid;
-  gap: var(--space-sm);
-  padding-left: var(--space-lg);
-}
-
-.error {
-  color: var(--color-danger);
-}
-
 @media (min-width: 768px) {
   .vistaPrevia {
-    padding: var(--space-lg);
-  }
-
-  .ingredientes {
     padding: var(--space-lg);
   }
 }

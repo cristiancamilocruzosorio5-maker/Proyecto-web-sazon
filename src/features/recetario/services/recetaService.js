@@ -1,46 +1,30 @@
 import axiosClient from '@/core/api/axiosClient'
-
-async function solicitar(config) {
-  const response = await axiosClient.request(config)
-  return response.data
-}
+import { validarEstado } from '@/features/recetario/utils/validarEstado'
 
 export const recetaServicio = {
-  async buscarPorId(id) {
-    try {
-      return await solicitar({
-        method: 'get',
-        url: `/recetario/${encodeURIComponent(id)}`,
-      })
-    } catch (error) {
-      console.error('Error consultando receta', error)
-      throw error
-    }
+  async obtenerRecetas(params = {}) {
+    const response = await axiosClient.get('/recetas', { params })
+    return response.data
   },
-  async crear(receta) {
-    try {
-      return await solicitar({
-        method: 'post',
-        url: '/recetario',
-        data: receta,
-      })
-    } catch (error) {
-      console.error('Error creando receta', error)
-      throw error
-    }
+
+  async obtenerReceta(id) {
+    const response = await axiosClient.get(`/recetas/${id}`)
+    return response.data
   },
-  async listar(params = {}) {
-    try {
-      return await solicitar({
-        method: 'get',
-        url: '/recetario',
-        params,
-      })
-    } catch (error) {
-      console.error('Error consultando recetario', error)
-      throw error
+
+  async crearReceta(receta) {
+    if (!validarEstado(receta.estado)) {
+      throw new Error('El estado de la receta no es válido.')
     }
+    const response = await axiosClient.post('/recetas', receta)
+    return response.data
+  },
+
+  async actualizarReceta(id, receta) {
+    if (!validarEstado(receta.estado)) {
+      throw new Error('El estado de la receta no es válido.')
+    }
+    const response = await axiosClient.put(`/recetas/${id}`, receta)
+    return response.data
   },
 }
-
-export const recetaService = recetaServicio
