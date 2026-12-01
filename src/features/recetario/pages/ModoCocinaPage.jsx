@@ -46,13 +46,13 @@ function ModoCocinaPage() {
 
   return (
     <section className={styles.pagina}>
-      <header className={styles.encabezado}>
+      <div className={styles.encabezado}>
         <Link className={styles.enlace} to={`/recetas/${encodeURIComponent(id)}`}>
           Volver al detalle
         </Link>
         <h1>{titulo}</h1>
         <p>Modo cocina</p>
-      </header>
+      </div>
 
       <section className={styles.experiencia} aria-label="Preparación paso a paso">
         <ol className={styles.progreso} aria-label="Progreso de preparación">

@@ -17,6 +17,24 @@
   overflow-wrap: anywhere;
 }
 
+.seccion {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.seccion ul,
+.seccion ol {
+  display: grid;
+  gap: var(--space-sm);
+  padding-left: var(--space-lg);
+  overflow-wrap: anywhere;
+}
+
 .estado,
 .estadoError {
   margin: var(--space-md);
