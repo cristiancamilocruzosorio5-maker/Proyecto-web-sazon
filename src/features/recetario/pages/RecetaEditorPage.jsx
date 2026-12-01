@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import Alerta from '@/features/recetario/components/Alerta/Alerta'
 import RecetaFormulario from '@/features/recetario/components/RecetaFormulario/RecetaFormulario'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
 import styles from './RecetaEditorPage.module.css'
 
 function RecetaEditorPage() {
   const { id } = useParams()
-  const navigate = useNavigate()
-  const { receta, isLoading, error, cargarReceta, guardarReceta } = useRecetaEditor()
+  const { receta, isLoading, error, success, cargarReceta, guardarReceta } = useRecetaEditor()
   const isEditing = Boolean(id)
 
   useEffect(() => {
@@ -15,16 +15,7 @@ function RecetaEditorPage() {
   }, [id, cargarReceta])
 
   async function handleSubmit(datos) {
-    const saved = await guardarReceta(
-      { ...datos, estado: receta?.estado || 'borrador' },
-      id,
-    )
-    if (saved) {
-      navigate('/recetario', {
-        replace: true,
-        state: { successMessage: isEditing ? 'Receta actualizada.' : 'Receta guardada como borrador.' },
-      })
-    }
+    await guardarReceta(datos, id)
   }
 
   return (
@@ -35,14 +26,15 @@ function RecetaEditorPage() {
         <p>Completa la información para {isEditing ? 'actualizar' : 'crear'} tu receta.</p>
       </header>
 
-      {error && <p className={styles.error} role="alert">{error}</p>}
+      {success && <Alerta tipo="success">{success}</Alerta>}
+      {error && <Alerta tipo="error">{error}</Alerta>}
       {isLoading && !receta && <p role="status">Cargando receta...</p>}
       {(!isEditing || receta) && (
         <RecetaFormulario
           initialValues={receta}
           isLoading={isLoading}
           onSubmit={handleSubmit}
-          submitLabel={isEditing ? 'Guardar cambios' : 'Guardar borrador'}
+          submitLabel={isEditing ? 'Guardar cambios' : undefined}
         />
       )}
     </section>
