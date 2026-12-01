@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { recetaServicio } from '@/features/recetario/services/recetarioService'
+import { modoCocinaService } from '@/features/recetario/services/modoCocinaService'
 
 function useModoCocina(id) {
   const [resultado, setResultado] = useState(null)
@@ -8,7 +8,7 @@ function useModoCocina(id) {
     let isActive = true
 
     if (id) {
-      recetaServicio
+      modoCocinaService
         .buscarPorId(id)
         .then((data) => {
           if (!isActive) return
