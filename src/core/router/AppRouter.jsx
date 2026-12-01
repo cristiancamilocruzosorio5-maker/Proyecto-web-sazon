@@ -41,7 +41,8 @@ function AppRouter() {
           <Route element={<AuthLayout />}>
             <Route element={<ProtectedRoute />}>
               <Route path="/perfil" element={<PerfilPage />} />
-              <Route path="/recetario/crear" element={<RecetaEditorPage />} />
+              <Route path="/recetas/nueva" element={<RecetaEditorPage />} />
+              <Route path="/recetas/:id/editar" element={<RecetaEditorPage />} />
               <Route path="/despensa" element={<DespensaPage />} />
               <Route path="/nutricion" element={<NutricionPage />} />
               <Route path="/planificacion" element={<PlanificacionPage />} />
