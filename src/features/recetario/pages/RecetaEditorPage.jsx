@@ -1,11 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import Alerta from '@/features/recetario/components/Alerta/Alerta'
 import EditorPasos from '@/features/recetario/components/EditorPasos/EditorPasos'
+import RecetaFormulario from '@/features/recetario/components/RecetaFormulario/RecetaFormulario'
+import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
 import { construirPasosNumerados } from '@/features/recetario/utils/ordenarPasos'
 import styles from './RecetaEditorPage.module.css'
 
 function RecetaEditorPage() {
+  const { id } = useParams()
+  const { receta, isLoading, error, success, cargarReceta, guardarReceta } = useRecetaEditor()
   const [pasos, setPasos] = useState([''])
   const [pasosFinales, setPasosFinales] = useState(null)
+  const isEditing = Boolean(id)
+
+  useEffect(() => {
+    if (id) cargarReceta(id)
+  }, [id, cargarReceta])
+
+  async function handleSubmit(datos) {
+    await guardarReceta(datos, id)
+  }
 
   function guardarPreparacion(event) {
     event.preventDefault()
@@ -18,11 +33,24 @@ function RecetaEditorPage() {
   }
 
   return (
-    <section className={styles.pagina}>
-      <header className={styles.encabezado}>
-        <h1>Editor de receta</h1>
-        <p>Organiza la preparación en pasos claros y secuenciales.</p>
+    <section className={styles.editor}>
+      <Link className={styles.backLink} to="/recetario">← Volver al recetario</Link>
+      <header>
+        <h1>{isEditing ? 'Editar receta' : 'Nueva receta'}</h1>
+        <p>Completa la información para {isEditing ? 'actualizar' : 'crear'} tu receta.</p>
       </header>
+
+      {success && <Alerta tipo="success">{success}</Alerta>}
+      {error && <Alerta tipo="error">{error}</Alerta>}
+      {isLoading && !receta && <p role="status">Cargando receta...</p>}
+      {(!isEditing || receta) && (
+        <RecetaFormulario
+          initialValues={receta}
+          isLoading={isLoading}
+          onSubmit={handleSubmit}
+          submitLabel={isEditing ? 'Guardar cambios' : undefined}
+        />
+      )}
 
       <form className={styles.formulario} onSubmit={guardarPreparacion}>
         <EditorPasos pasos={pasos} onChange={actualizarPasos} />

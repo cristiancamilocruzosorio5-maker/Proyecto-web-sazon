@@ -1,15 +1,22 @@
-.pagina {
+.editor {
   display: grid;
   gap: var(--space-lg);
+  width: min(100%, 54rem);
+  margin-inline: auto;
 }
 
-.encabezado {
+.editor header {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
 }
 
-.encabezado p {
+.editor header p {
   color: var(--color-text-muted);
+}
+
+.backLink {
+  width: fit-content;
+  font-weight: 700;
 }
 
 .formulario {
