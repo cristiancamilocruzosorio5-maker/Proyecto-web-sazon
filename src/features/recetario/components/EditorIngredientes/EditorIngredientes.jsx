@@ -10,18 +10,49 @@ const UNIDADES = [
 
 const FORMULARIO_INICIAL = { productoId: '', cantidad: '', unidad: 'g' };
 
-const EditorIngredientes = () => {
+const EditorIngredientes = ({ ingredientes = [], setIngredientes }) => {
   const idBase = useId();
   const { productos, isLoading, error, empty } = useProductos();
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
+  const [aviso, setAviso] = useState('');
 
   const handleChange = (evento) => {
     const { name, value } = evento.target;
     setFormulario((prev) => ({ ...prev, [name]: value }));
+    setAviso('');
   };
 
-  const handleSubmit = (evento) => {
+  const handleAgregar = (evento) => {
     evento.preventDefault();
+
+    const producto = productos.find(
+      (item) => String(item.id) === formulario.productoId
+    );
+    if (!producto) return;
+
+    const yaExiste = ingredientes.some(
+      (item) => item.productoId === formulario.productoId
+    );
+    if (yaExiste) {
+      setAviso('Este producto ya está en la lista de ingredientes.');
+      return;
+    }
+
+    const nuevo = {
+      productoId: formulario.productoId,
+      nombre: producto.nombre,
+      cantidad: Number(formulario.cantidad),
+      unidad: formulario.unidad,
+    };
+
+    setIngredientes((prev) => [...prev, nuevo]);
+    setFormulario(FORMULARIO_INICIAL);
+  };
+
+  const handleRemover = (productoId) => {
+    setIngredientes((prev) =>
+      prev.filter((item) => item.productoId !== productoId)
+    );
   };
 
   return (
@@ -46,7 +77,7 @@ const EditorIngredientes = () => {
       )}
 
       {!isLoading && !error && !empty && (
-        <form className={styles.formulario} onSubmit={handleSubmit}>
+        <form className={styles.formulario} onSubmit={handleAgregar}>
           <div className={styles.campo}>
             <label htmlFor={`${idBase}-producto`} className={styles.etiqueta}>
               Producto
@@ -111,6 +142,34 @@ const EditorIngredientes = () => {
             Agregar ingrediente
           </button>
         </form>
+      )}
+
+      {aviso && (
+        <p className={styles.aviso} role="status">
+          {aviso}
+        </p>
+      )}
+
+      {ingredientes.length === 0 ? (
+        <p className={styles.mensaje}>Aún no has agregado ingredientes.</p>
+      ) : (
+        <ul className={styles.lista}>
+          {ingredientes.map((ingrediente) => (
+            <li key={ingrediente.productoId} className={styles.item}>
+              <span className={styles.itemTexto}>
+                {ingrediente.nombre}: {ingrediente.cantidad} {ingrediente.unidad}
+              </span>
+              <button
+                type="button"
+                className={styles.botonRemover}
+                onClick={() => handleRemover(ingrediente.productoId)}
+                aria-label={`Remover ${ingrediente.nombre}`}
+              >
+                Remover
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );
