@@ -14,7 +14,9 @@ const useProductos = () => {
         setIsLoading(true);
         setError(null);
         const data = await productoServicio.obtenerProductos();
-        if (activo) setProductos(Array.isArray(data) ? data : []);
+                if (!Array.isArray(data)) throw new Error('Respuesta inválida del catálogo');
+
+        if (activo) setProductos(data);
       } catch {
         if (activo) setError('No fue posible cargar el catálogo de productos.');
       } finally {
