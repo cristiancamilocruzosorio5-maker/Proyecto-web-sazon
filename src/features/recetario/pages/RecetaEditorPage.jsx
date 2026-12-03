@@ -5,6 +5,7 @@ import EditorIngredientes from '@/features/recetario/components/EditorIngredient
 import EditorPasos from '@/features/recetario/components/EditorPasos/EditorPasos'
 import RecetaFormulario from '@/features/recetario/components/RecetaFormulario/RecetaFormulario'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
+import { construirRecetaConIngredientes } from '@/features/recetario/utils/construirRecetaConIngredientes'
 import { construirPasosNumerados } from '@/features/recetario/utils/ordenarPasos'
 import styles from './RecetaEditorPage.module.css'
 
@@ -21,7 +22,8 @@ function RecetaEditorPage() {
   }, [id, cargarReceta])
 
   async function handleSubmit(datos) {
-    await guardarReceta(datos, id)
+    const guardado = await guardarReceta(construirRecetaConIngredientes(datos, ingredientes), id)
+    if (guardado) setIngredientes([])
   }
 
   function guardarPreparacion(event) {
