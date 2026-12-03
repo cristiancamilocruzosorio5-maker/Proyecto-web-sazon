@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Alerta from '@/features/recetario/components/Alerta/Alerta'
+import EditorIngredientes from '@/features/recetario/components/EditorIngredientes/EditorIngredientes'
 import EditorPasos from '@/features/recetario/components/EditorPasos/EditorPasos'
 import RecetaFormulario from '@/features/recetario/components/RecetaFormulario/RecetaFormulario'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
@@ -12,6 +13,7 @@ function RecetaEditorPage() {
   const { receta, isLoading, error, success, cargarReceta, guardarReceta } = useRecetaEditor()
   const [pasos, setPasos] = useState([''])
   const [pasosFinales, setPasosFinales] = useState(null)
+  const [ingredientes, setIngredientes] = useState([])
   const isEditing = Boolean(id)
 
   useEffect(() => {
@@ -52,6 +54,8 @@ function RecetaEditorPage() {
         />
       )}
 
+      <EditorIngredientes ingredientes={ingredientes} setIngredientes={setIngredientes} />
+      
       <form className={styles.formulario} onSubmit={guardarPreparacion}>
         <EditorPasos pasos={pasos} onChange={actualizarPasos} />
         <button className={styles.botonGuardar} type="submit" disabled={pasos.length === 0}>
