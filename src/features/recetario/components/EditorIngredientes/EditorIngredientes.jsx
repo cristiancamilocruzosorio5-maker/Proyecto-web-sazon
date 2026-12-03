@@ -10,11 +10,16 @@ const UNIDADES = [
 
 const FORMULARIO_INICIAL = { productoId: '', cantidad: '', unidad: 'g' };
 
-const EditorIngredientes = ({ ingredientes = [], setIngredientes }) => {
+const EditorIngredientes = ({ ingredientes = [], setIngredientes, precarga = {} }) => {
   const idBase = useId();
   const { productos, isLoading, error, empty } = useProductos();
   const [formulario, setFormulario] = useState(FORMULARIO_INICIAL);
   const [aviso, setAviso] = useState('');
+
+  const obtenerNombre = (ingrediente) =>
+    ingrediente.nombre ??
+    productos.find((producto) => String(producto.id) === ingrediente.productoId)?.nombre ??
+    'Producto no disponible';
 
   const handleChange = (evento) => {
     const { name, value } = evento.target;
@@ -150,27 +155,44 @@ const EditorIngredientes = ({ ingredientes = [], setIngredientes }) => {
         </p>
       )}
 
-      {ingredientes.length === 0 ? (
-        <p className={styles.mensaje}>Aún no has agregado ingredientes.</p>
-      ) : (
-        <ul className={styles.lista}>
-          {ingredientes.map((ingrediente) => (
-            <li key={ingrediente.productoId} className={styles.item}>
-              <span className={styles.itemTexto}>
-                {ingrediente.nombre}: {ingrediente.cantidad} {ingrediente.unidad}
-              </span>
-              <button
-                type="button"
-                className={styles.botonRemover}
-                onClick={() => handleRemover(ingrediente.productoId)}
-                aria-label={`Remover ${ingrediente.nombre}`}
-              >
-                Remover
-              </button>
-            </li>
-          ))}
-        </ul>
+      {precarga.isLoading && (
+        <p className={styles.mensaje} role="status">
+          Cargando ingredientes de la receta...
+        </p>
       )}
+
+      {precarga.error && (
+        <p className={styles.error} role="alert">
+          {precarga.error}
+        </p>
+      )}
+
+      {!precarga.isLoading &&
+        (ingredientes.length === 0 ? (
+          <p className={styles.mensaje}>
+            {precarga.empty
+              ? 'Esta receta aún no tiene ingredientes.'
+              : 'Aún no has agregado ingredientes.'}
+          </p>
+        ) : (
+          <ul className={styles.lista}>
+            {ingredientes.map((ingrediente) => (
+              <li key={ingrediente.productoId} className={styles.item}>
+                <span className={styles.itemTexto}>
+                  {obtenerNombre(ingrediente)}: {ingrediente.cantidad} {ingrediente.unidad}
+                </span>
+                <button
+                  type="button"
+                  className={styles.botonRemover}
+                  onClick={() => handleRemover(ingrediente.productoId)}
+                  aria-label={`Remover ${obtenerNombre(ingrediente)}`}
+                >
+                  Remover
+                </button>
+              </li>
+            ))}
+          </ul>
+        ))}
     </section>
   );
 };

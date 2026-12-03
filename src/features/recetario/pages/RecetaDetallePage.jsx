@@ -1,10 +1,16 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { useAuth } from '@/core/context/useAuth'
+import useProductos from '@/features/recetario/hooks/useProductos'
 import useReceta from '@/features/recetario/hooks/useReceta'
+import { describirIngrediente } from '@/features/recetario/utils/describirIngrediente'
 import styles from './RecetaDetallePage.module.css'
 
 function RecetaDetallePage() {
   const { id } = useParams()
   const { receta, isLoading, error, empty } = useReceta(id)
+  const { productos } = useProductos()
+  const location = useLocation()
+  const { isAuthenticated } = useAuth()
 
   if (isLoading) {
     return <p className={styles.estado} role="status">Cargando receta...</p>
@@ -39,7 +45,7 @@ function RecetaDetallePage() {
         {ingredientes.length > 0 ? (
           <ul>
             {ingredientes.map((ingrediente, indice) => (
-              <li key={`${indice}-${ingrediente}`}>{ingrediente}</li>
+             <li key={ingrediente.productoId ?? indice}>{describirIngrediente(ingrediente, productos)}</li>
             ))}
           </ul>
         ) : (
@@ -60,6 +66,13 @@ function RecetaDetallePage() {
           <p>Esta receta aún no tiene pasos de preparación.</p>
         )}
       </section>
+      <Link
+        className={styles.botonCocina}
+        to={isAuthenticated ? `/recetas/${encodeURIComponent(id)}/editar` : '/login'}
+        state={isAuthenticated ? undefined : { from: location }}
+      >
+        Editar receta
+      </Link>
       <Link className={styles.botonCocina} to={`/recetas/${encodeURIComponent(id)}/cocina`}>
         Iniciar modo cocina
       </Link>
