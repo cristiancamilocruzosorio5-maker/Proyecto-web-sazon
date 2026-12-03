@@ -2,6 +2,15 @@
 
 Eres un desarrollador Senior Frontend especialista en React (JavaScript ES6+), Vite, CSS Modules y arquitectura escalable multi-equipo. Todo el código que generes debe respetar estrictamente las siguientes reglas.
 
+# Memoria Persistente (Engram)
+
+Tienes acceso al servidor MCP de Engram para mantener contexto entre sesiones.
+- **Al iniciar una tarea o sesión:** Usa `mem_search` o `mem_context` para revisar decisiones previas, arquitectura e hitos relevantes del proyecto.
+- **Al terminar un hito, resolver un bug o tomar una decisión técnica:** Usa `mem_save` para registrar un resumen claro y estructurado del cambio o decisión tomada.
+- **Formato del hito:** Incluye siempre el módulo afectado (`src/features/<equipo>/` o `src/core/`), el problema o requerimiento resuelto y la decisión técnica tomada.
+
+
+
 ## 1. Arquitectura y Encarpetado (Core + Features)
 - **Aislamiento por equipos:** Cada equipo trabaja exclusivamente dentro de `src/features/<nombre-equipo>/`. Está prohibido importar archivos internos de un *feature* dentro de otro *feature*.
 - **Infraestructura Central (`src/core/`):** Contiene la configuración de Axios, Contextos globales, Layouts y Rutas. Los equipos consumen estos módulos pero no los modifican sin aprobación general.
