@@ -1,0 +1,54 @@
+.module {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.chipsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.statusCard {
+  background-color: var(--color-surface);
+  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.errorBanner {
+  background-color: color-mix(in srgb, var(--color-danger) 10%, var(--color-surface));
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .subtitle {
+    font-size: var(--text-base);
+  }
+
+  .chipsContainer {
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+}
