@@ -1,10 +1,13 @@
 import { Link, useParams } from 'react-router-dom'
+import useProductos from '@/features/recetario/hooks/useProductos'
 import useReceta from '@/features/recetario/hooks/useReceta'
+import { describirIngrediente } from '@/features/recetario/utils/describirIngrediente'
 import styles from './RecetaDetallePage.module.css'
 
 function RecetaDetallePage() {
   const { id } = useParams()
   const { receta, isLoading, error, empty } = useReceta(id)
+  const { productos } = useProductos()
 
   if (isLoading) {
     return <p className={styles.estado} role="status">Cargando receta...</p>
@@ -39,7 +42,7 @@ function RecetaDetallePage() {
         {ingredientes.length > 0 ? (
           <ul>
             {ingredientes.map((ingrediente, indice) => (
-              <li key={`${indice}-${ingrediente}`}>{ingrediente}</li>
+             <li key={ingrediente.productoId ?? indice}>{describirIngrediente(ingrediente, productos)}</li>
             ))}
           </ul>
         ) : (
