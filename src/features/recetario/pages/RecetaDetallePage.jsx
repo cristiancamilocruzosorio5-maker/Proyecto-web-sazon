@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
@@ -15,12 +15,25 @@ function RecetaDetallePage() {
   const { id } = useParams()
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
 
-  const titulo = obtenerTexto(receta?.titulo ?? receta?.nombre ?? receta?.title, 'Receta sin título')
+  const titulo = obtenerTexto(
+    receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
+    'Receta sin título',
+  )
   const imagen = receta?.imagenPrincipal ?? receta?.imagen ?? receta?.urlImagen ?? receta?.image
+  const tiempoPreparacion =
+    receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime
+  const tiempoCoccion = receta?.tiempoCoccion ?? receta?.cookingTime
+  const ingredientes = receta?.ingredientes
+  const pasos = receta?.pasosPreparacion ?? receta?.pasos ?? receta?.instrucciones
+  const notas = receta?.notas ?? receta?.consejos ?? receta?.contenido
   const metadatos = [
     {
-      etiqueta: 'Tiempo',
-      valor: obtenerTexto(receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime, 'No especificado'),
+      etiqueta: 'Preparación',
+      valor: obtenerTexto(tiempoPreparacion, 'No especificado'),
+    },
+    {
+      etiqueta: 'Cocción',
+      valor: obtenerTexto(tiempoCoccion, 'No especificado'),
     },
     {
       etiqueta: 'Porciones',
@@ -30,17 +43,14 @@ function RecetaDetallePage() {
       etiqueta: 'Dificultad',
       valor: obtenerTexto(receta?.dificultad ?? receta?.difficulty, 'No especificada'),
     },
-    {
-      etiqueta: 'Clasificación temática',
-      valor: obtenerTexto(
-        receta?.clasificacionTematica ?? receta?.clasificacion ?? receta?.categoria ?? receta?.theme,
-        'Sin clasificación',
-      ),
-    },
   ]
 
   return (
-    <article className={styles['receta-detalle-container']}>
+    <article className={styles.detalle}>
+      <Link className={styles.enlaceVolver} to="/recetario">
+        ← Volver al recetario
+      </Link>
+
       {isLoading && (
         <p className={styles.estado} role="status">
           Cargando receta...
@@ -48,7 +58,7 @@ function RecetaDetallePage() {
       )}
 
       {!isLoading && error && (
-        <p className={`${styles.estado} ${styles['estado-error']}`} role="alert">
+        <p className={`${styles.estado} ${styles.estadoError}`} role="alert">
           No fue posible cargar la receta. Inténtalo de nuevo más tarde.
         </p>
       )}
@@ -60,28 +70,89 @@ function RecetaDetallePage() {
       )}
 
       {!isLoading && !error && !empty && receta && (
-        <section className={styles['informacion-general']} aria-labelledby="receta-titulo">
-          <div className={styles['imagen-principal']}>
-            {imagen ? (
-              <img src={imagen} alt={titulo} />
-            ) : (
-              <p className={styles['imagen-no-disponible']}>Imagen de receta no disponible</p>
+        <section className={styles.seccion} aria-labelledby="receta-titulo">
+          <div className={styles.contenidoPrincipal}>
+            <div className={styles.encabezado}>
+              <h1 id="receta-titulo">{titulo}</h1>
+              {receta.descripcion && <p>{obtenerTexto(receta.descripcion, '')}</p>}
+            </div>
+
+            <section className={styles.seccionContenido} aria-labelledby="clasificacion-titulo">
+              <h2 id="clasificacion-titulo">Clasificación temática</h2>
+              <p>
+                {obtenerTexto(
+                  receta?.clasificacionTematica ??
+                    receta?.clasificacion ??
+                    receta?.categoria ??
+                    receta?.theme,
+                  'Sin clasificación',
+                )}
+              </p>
+            </section>
+
+            {ingredientes && (
+              <section className={styles.seccionContenido} aria-labelledby="ingredientes-titulo">
+                <h2 id="ingredientes-titulo">Ingredientes</h2>
+                {Array.isArray(ingredientes) ? (
+                  <ul>
+                    {ingredientes.map((ingrediente, indice) => (
+                      <li key={`${indice}-${obtenerTexto(ingrediente, '')}`}>
+                        {obtenerTexto(ingrediente, '')}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{obtenerTexto(ingredientes, '')}</p>
+                )}
+              </section>
+            )}
+
+            {pasos && (
+              <section className={styles.seccionContenido} aria-labelledby="preparacion-titulo">
+                <h2 id="preparacion-titulo">Preparación</h2>
+                {Array.isArray(pasos) ? (
+                  <ol>
+                    {pasos.map((paso, indice) => (
+                      <li key={`${indice}-${obtenerTexto(paso, '')}`}>
+                        {obtenerTexto(paso, '')}
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p>{obtenerTexto(pasos, '')}</p>
+                )}
+              </section>
+            )}
+
+            {notas && (
+              <section className={styles.seccionContenido} aria-labelledby="notas-titulo">
+                <h2 id="notas-titulo">Notas adicionales</h2>
+                <p>{obtenerTexto(notas, '')}</p>
+              </section>
             )}
           </div>
 
-          <div className={styles['contenido-principal']}>
-            <h1 id="receta-titulo" className={styles.titulo}>
-              {titulo}
-            </h1>
-            <ul className={styles.metadatos} aria-label="Información de la receta">
-              {metadatos.map(({ etiqueta, valor }) => (
-                <li className={styles.metadato} key={etiqueta}>
-                  <span className={styles['metadato-etiqueta']}>{etiqueta}</span>
-                  <span className={styles['metadato-valor']}>{valor}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <aside className={styles.panelLateral} aria-label="Imagen y datos de la receta">
+            <div className={styles.imagenPrincipal}>
+              {imagen ? (
+                <img src={imagen} alt={titulo} />
+              ) : (
+                <p className={styles.imagenNoDisponible}>Imagen de receta no disponible</p>
+              )}
+            </div>
+
+            <section className={styles.tarjetaMetadatos} aria-labelledby="metadatos-titulo">
+              <h2 id="metadatos-titulo">Detalles de la receta</h2>
+              <ul className={styles.metadatos} aria-label="Información de la receta">
+                {metadatos.map(({ etiqueta, valor }) => (
+                  <li className={styles.metadato} key={etiqueta}>
+                    <span className={styles.etiquetaMetadato}>{etiqueta}</span>
+                    <strong className={styles.valorMetadato}>{valor}</strong>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </aside>
         </section>
       )}
     </article>

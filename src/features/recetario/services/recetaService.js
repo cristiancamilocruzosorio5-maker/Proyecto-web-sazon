@@ -1,24 +1,46 @@
-<<<<<<< HEAD
-import axiosClient from '@/core/api/axiosClient.js'
+import axiosClient from '@/core/api/axiosClient'
+import { validarEstado } from '@/features/recetario/utils/validarEstado'
+import { recetas as recetasLocales } from '@/features/recetario/services/recetas'
+
+function esObjetoRecetaValido(data) {
+  return data !== null && typeof data === 'object' && !Array.isArray(data) && ('id' in data || 'nombreReceta' in data || 'titulo' in data)
+}
 
 export const recetaServicio = {
   async buscarPorId(id) {
-    const response = await axiosClient.get(`/recetas/${id}`)
-    return response.data
+    try {
+      const response = await axiosClient.get(`/recetas/${id}`)
+      if (esObjetoRecetaValido(response.data)) {
+        return response.data
+      }
+    } catch {
+      // Si no hay backend activo, usa respaldo local
+    }
+    return recetasLocales.find((r) => String(r.id) === String(id)) ?? null
   },
-=======
-import axiosClient from '@/core/api/axiosClient'
-import { validarEstado } from '@/features/recetario/utils/validarEstado'
 
-export const recetaServicio = {
   async obtenerRecetas(params = {}) {
-    const response = await axiosClient.get('/recetas', { params })
-    return response.data
+    try {
+      const response = await axiosClient.get('/recetas', { params })
+      if (Array.isArray(response.data)) {
+        return response.data
+      }
+    } catch {
+      // Si no hay backend activo, usa respaldo local
+    }
+    return recetasLocales
   },
 
   async obtenerReceta(id) {
-    const response = await axiosClient.get(`/recetas/${id}`)
-    return response.data
+    try {
+      const response = await axiosClient.get(`/recetas/${id}`)
+      if (esObjetoRecetaValido(response.data)) {
+        return response.data
+      }
+    } catch {
+      // Si no hay backend activo, usa respaldo local
+    }
+    return recetasLocales.find((r) => String(r.id) === String(id)) ?? null
   },
 
   async crearReceta(receta) {
@@ -36,5 +58,4 @@ export const recetaServicio = {
     const response = await axiosClient.put(`/recetas/${id}`, receta)
     return response.data
   },
->>>>>>> feature/recetario
 }
