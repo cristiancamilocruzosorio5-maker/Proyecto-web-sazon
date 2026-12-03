@@ -10,6 +10,7 @@ const HomeLandingPage = lazy(() => import('@/features/auth/pages/HomeLandingPage
 const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'))
 const PerfilPage = lazy(() => import('@/features/auth/pages/PerfilPage'))
 
+<<<<<<< HEAD
 const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage'))
 const RecetarioPage = lazy(() => import('@/features/recetario/pages/RecetarioPage'))
 const RecetaDetallePage = lazy(() => import('@/features/recetario/pages/RecetaDetallePage'))
@@ -18,6 +19,18 @@ const NutricionPage = lazy(() => import('@/features/nutricion/pages/NutricionPag
 const PlanificacionPage = lazy(() => import('@/features/planificacion/pages/PlanificacionPage'))
 const ComunidadPage = lazy(() => import('@/features/comunidad/pages/ComunidadPage'))
 const MercadeoPage = lazy(() => import('@/features/mercadeo/pages/MercadeoPage'))
+=======
+const CatalogoPage = lazy(() => import('@/features/catalogo/CatalogoPage'))
+const RecetarioPage = lazy(() => import('@/features/recetario/RecetarioPage'))
+const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
+const RecetaDetallePage = lazy(() => import('@/features/recetario/pages/RecetaDetallePage'))
+const ModoCocinaPage = lazy(() => import('@/features/recetario/pages/ModoCocinaPage'))
+const DespensaPage = lazy(() => import('@/features/despensa/DespensaPage'))
+const NutricionPage = lazy(() => import('@/features/nutricion/NutricionPage'))
+const PlanificacionPage = lazy(() => import('@/features/planificacion/PlanificacionPage'))
+const ComunidadPage = lazy(() => import('@/features/comunidad/ComunidadPage'))
+const MercadeoPage = lazy(() => import('@/features/mercadeo/MercadeoPage'))
+>>>>>>> feature/recetario
 
 function AppRouter() {
   return (
@@ -33,11 +46,17 @@ function AppRouter() {
             <Route path="/catalogo" element={<CatalogoPage />} />
             <Route path="/recetario" element={<RecetarioPage />} />
             <Route path="/recetas/:id" element={<RecetaDetallePage />} />
+<<<<<<< HEAD
+=======
+            <Route path="/recetas/:id/cocina" element={<ModoCocinaPage />} />
+>>>>>>> feature/recetario
           </Route>
 
           <Route element={<AuthLayout />}>
             <Route element={<ProtectedRoute />}>
               <Route path="/perfil" element={<PerfilPage />} />
+              <Route path="/recetas/nueva" element={<RecetaEditorPage />} />
+              <Route path="/recetas/:id/editar" element={<RecetaEditorPage />} />
               <Route path="/despensa" element={<DespensaPage />} />
               <Route path="/nutricion" element={<NutricionPage />} />
               <Route path="/planificacion" element={<PlanificacionPage />} />

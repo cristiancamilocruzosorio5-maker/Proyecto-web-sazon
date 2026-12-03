@@ -1,0 +1,63 @@
+.editor {
+  display: grid;
+  gap: var(--space-lg);
+  width: min(100%, 54rem);
+  margin-inline: auto;
+}
+
+.editor header {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.editor header p {
+  color: var(--color-text-muted);
+}
+
+.backLink {
+  width: fit-content;
+  font-weight: 700;
+}
+
+.formulario {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.botonGuardar {
+  justify-self: start;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.botonGuardar:hover {
+  background-color: var(--color-green-night);
+}
+
+.botonGuardar:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.vistaPrevia {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.vistaPrevia ol {
+  display: grid;
+  gap: var(--space-sm);
+  padding-left: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .vistaPrevia {
+    padding: var(--space-lg);
+  }
+}

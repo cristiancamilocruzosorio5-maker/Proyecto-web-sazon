@@ -1,0 +1,102 @@
+.receta-editor-pasos {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.encabezado {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.encabezado p,
+.estadoVacio {
+  color: var(--color-text-muted);
+}
+
+.lista {
+  display: grid;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.paso {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-bg-main);
+  border-radius: var(--radius-sm);
+}
+
+.campo {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.campo label {
+  color: var(--color-green-night);
+  font-weight: 700;
+}
+
+.campo textarea {
+  width: 100%;
+  min-height: 6rem;
+  padding: var(--space-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.controles button,
+.botonAgregar {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.controles button:hover:not(:disabled),
+.botonAgregar:hover {
+  background-color: var(--color-green-night);
+}
+
+.controles button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.controles .botonEliminar {
+  background-color: var(--color-danger);
+}
+
+.controles .botonEliminar:hover {
+  background-color: var(--color-danger);
+}
+
+@media (min-width: 768px) {
+  .receta-editor-pasos {
+    padding: var(--space-lg);
+  }
+
+  .encabezado {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .paso {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
