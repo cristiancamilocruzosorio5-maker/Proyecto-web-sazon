@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
@@ -23,7 +24,6 @@ function RecetaDetallePage() {
   const tiempoPreparacion =
     receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime
   const tiempoCoccion = receta?.tiempoCoccion ?? receta?.cookingTime
-  const ingredientes = receta?.ingredientes
   const pasos = receta?.pasosPreparacion ?? receta?.pasos ?? receta?.instrucciones
   const notas = receta?.notas ?? receta?.consejos ?? receta?.contenido
   const metadatos = [
@@ -90,22 +90,7 @@ function RecetaDetallePage() {
               </p>
             </section>
 
-            {ingredientes && (
-              <section className={styles.seccionContenido} aria-labelledby="ingredientes-titulo">
-                <h2 id="ingredientes-titulo">Ingredientes</h2>
-                {Array.isArray(ingredientes) ? (
-                  <ul>
-                    {ingredientes.map((ingrediente, indice) => (
-                      <li key={`${indice}-${obtenerTexto(ingrediente, '')}`}>
-                        {obtenerTexto(ingrediente, '')}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>{obtenerTexto(ingredientes, '')}</p>
-                )}
-              </section>
-            )}
+            <RecetaIngredientes recetaId={id} />
 
             {pasos && (
               <section className={styles.seccionContenido} aria-labelledby="preparacion-titulo">

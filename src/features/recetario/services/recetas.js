@@ -8,6 +8,30 @@ export const recetas = [
     porciones: 4,
     dificultad: 'facil',
     estado: 'publicada',
+    ingredientes:[
+      
+      {
+        id: 101,
+        nombreIngrediente: 'Maíz tierno desgranado',
+        cantidad: 500,
+        unidad: 'g',
+        productoNutresa: null,
+      },
+      {
+        id: 102,
+        nombreIngrediente: 'Queso campesino rallado',
+        cantidad: 250,
+        unidad: 'g',
+        productoNutresa: { nombre: 'Queso Campesino', marca: 'Colanta / Nutresa' },
+      },
+      {
+        id: 103,
+        nombreIngrediente: 'Mantequilla',
+        cantidad: 2,
+        unidad: 'cdas',
+        productoNutresa: { nombre: 'Mantequilla con sal', marca: 'La Fina' },
+      },
+    ]
   },
   {
     id: 2,

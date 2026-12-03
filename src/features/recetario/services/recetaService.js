@@ -58,4 +58,23 @@ export const recetaServicio = {
     const response = await axiosClient.put(`/recetas/${id}`, receta)
     return response.data
   },
+
+  async obtenerIngredientesPorReceta(id) {
+    try {
+      const response = await axiosClient.get(`/recetas/${encodeURIComponent(id)}/ingredientes`)
+      const datos = response.data
+      const ingredientes = Array.isArray(datos) ? datos : datos?.ingredientes
+
+      if (Array.isArray(ingredientes)) return ingredientes
+    } catch {
+      // Si el endpoint dedicado no responde, intenta extraer desde buscarPorId
+    }
+
+    const receta = await recetaServicio.buscarPorId(id)
+    if (receta) {
+      return Array.isArray(receta.ingredientes) ? receta.ingredientes : []
+    }
+
+    throw new Error('No fue posible obtener los ingredientes de la receta.')
+  },
 }
