@@ -7,6 +7,16 @@ export const recetaServicio = {
     return response.data;
   },
 
+  async buscarPorTexto(termino = '', params = {}) {
+    const consulta = String(termino).trim();
+    const queryParams = {
+      ...params,
+      ...(consulta ? { q: consulta, search: consulta } : {}),
+    };
+    const response = await axiosClient.get('/recetas', { params: queryParams });
+    return response.data;
+  },
+
   async obtenerRecetas(params = {}) {
     const response = await axiosClient.get('/recetas', { params });
     return response.data;
