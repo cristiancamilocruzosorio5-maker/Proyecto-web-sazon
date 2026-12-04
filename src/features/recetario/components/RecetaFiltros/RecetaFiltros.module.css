@@ -1,0 +1,66 @@
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.etiqueta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-green-night);
+}
+
+.select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg-main);
+  color: var(--color-text);
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.botonLimpiar {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.botonLimpiar:hover {
+  background-color: var(--color-primary-light);
+}
+
+@media (min-width: 768px) {
+  .filtros {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .filtros {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .filtros {
+    gap: var(--space-lg);
+  }
+}
