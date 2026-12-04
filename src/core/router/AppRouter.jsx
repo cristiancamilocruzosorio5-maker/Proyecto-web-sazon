@@ -14,6 +14,7 @@ const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage')
 const RecetarioPage = lazy(() => import('@/features/recetario/pages/RecetarioPage'))
 const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
 const RecetaDetallePage = lazy(() => import('@/features/recetario/pages/RecetaDetallePage'))
+const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
 const ModoCocinaPage = lazy(() => import('@/features/recetario/pages/ModoCocinaPage'))
 const DespensaPage = lazy(() => import('@/features/despensa/pages/DespensaPage'))
 const NutricionPage = lazy(() => import('@/features/nutricion/pages/NutricionPage'))
@@ -31,13 +32,6 @@ function AppRouter() {
             <Route path="/login" element={<LoginPage />} />
           </Route>
 
-          <Route element={<AdaptiveLayout />}>
-            <Route path="/catalogo" element={<CatalogoPage />} />
-            <Route path="/recetario" element={<RecetarioPage />} />
-            <Route path="/recetas/:id" element={<RecetaDetallePage />} />
-            <Route path="/recetas/:id/cocina" element={<ModoCocinaPage />} />
-          </Route>
-
           <Route element={<AuthLayout />}>
             <Route element={<ProtectedRoute />}>
               <Route path="/perfil" element={<PerfilPage />} />
@@ -47,8 +41,16 @@ function AppRouter() {
               <Route path="/nutricion" element={<NutricionPage />} />
               <Route path="/planificacion" element={<PlanificacionPage />} />
               <Route path="/comunidad" element={<ComunidadPage />} />
-              <Route path="/mercadeo" element={<MercadeoPage />} />
+              <Route path="/mercadeo" element={<MercadeoPage />} />         
             </Route>
+          </Route>
+
+          <Route element={<AdaptiveLayout />}>
+            <Route path="/catalogo" element={<CatalogoPage />} />
+            <Route path="/recetario" element={<RecetarioPage />} />
+            <Route path="/recetas/:id" element={<RecetaDetallePage />} />
+            <Route path="/recetas/:id/cocina" element={<ModoCocinaPage />} />
+            <Route path="/recetas/:id/modo-cocina" element={<ModoCocinaPage />} />
           </Route>
 
           <Route path="/dashboard" element={<Navigate to="/catalogo" replace />} />
