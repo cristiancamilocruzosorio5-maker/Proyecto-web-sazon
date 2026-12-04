@@ -10,13 +10,16 @@ const HomeLandingPage = lazy(() => import('@/features/auth/pages/HomeLandingPage
 const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'))
 const PerfilPage = lazy(() => import('@/features/auth/pages/PerfilPage'))
 
-const CatalogoPage = lazy(() => import('@/features/catalogo/CatalogoPage'))
-const RecetarioPage = lazy(() => import('@/features/recetario/RecetarioPage'))
-const DespensaPage = lazy(() => import('@/features/despensa/DespensaPage'))
-const NutricionPage = lazy(() => import('@/features/nutricion/NutricionPage'))
-const PlanificacionPage = lazy(() => import('@/features/planificacion/PlanificacionPage'))
-const ComunidadPage = lazy(() => import('@/features/comunidad/ComunidadPage'))
-const MercadeoPage = lazy(() => import('@/features/mercadeo/MercadeoPage'))
+const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage'))
+const RecetarioPage = lazy(() => import('@/features/recetario/pages/RecetarioPage'))
+const RecetaDetallePage = lazy(() => import('@/features/recetario/pages/RecetaDetallePage'))
+const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
+const ModoCocinaPage = lazy(() => import('@/features/recetario/pages/ModoCocinaPage'))
+const DespensaPage = lazy(() => import('@/features/despensa/pages/DespensaPage'))
+const NutricionPage = lazy(() => import('@/features/nutricion/pages/NutricionPage'))
+const PlanificacionPage = lazy(() => import('@/features/planificacion/pages/PlanificacionPage'))
+const ComunidadPage = lazy(() => import('@/features/comunidad/pages/ComunidadPage'))
+const MercadeoPage = lazy(() => import('@/features/mercadeo/pages/MercadeoPage'))
 
 function AppRouter() {
   return (
@@ -26,11 +29,6 @@ function AppRouter() {
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomeLandingPage />} />
             <Route path="/login" element={<LoginPage />} />
-          </Route>
-
-          <Route element={<AdaptiveLayout />}>
-            <Route path="/catalogo" element={<CatalogoPage />} />
-            <Route path="/recetario" element={<RecetarioPage />} />
           </Route>
 
           <Route element={<AuthLayout />}>
@@ -44,6 +42,14 @@ function AppRouter() {
               <Route path="/comunidad" element={<ComunidadPage />} />
               <Route path="/mercadeo" element={<MercadeoPage />} />
             </Route>
+          </Route>
+
+          <Route element={<AdaptiveLayout />}>
+            <Route path="/catalogo" element={<CatalogoPage />} />
+            <Route path="/recetario" element={<RecetarioPage />} />
+            <Route path="/recetas/:id" element={<RecetaDetallePage />} />
+            <Route path="/recetas/:id/cocina" element={<ModoCocinaPage />} />
+            <Route path="/recetas/:id/modo-cocina" element={<ModoCocinaPage />} />
           </Route>
 
           <Route path="/dashboard" element={<Navigate to="/catalogo" replace />} />
