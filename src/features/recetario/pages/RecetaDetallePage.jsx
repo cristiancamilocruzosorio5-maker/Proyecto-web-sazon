@@ -7,6 +7,9 @@ import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
 function obtenerTexto(valor, alternativo = '') {
   if (valor == null || valor === '') return alternativo
+  if (typeof valor === 'string' || typeof valor === 'number') {
+    return String(valor)
+  }
   if (Array.isArray(valor)) {
     return valor
       .map((elemento) => obtenerTexto(elemento))
@@ -34,8 +37,56 @@ function RecetaDetallePage() {
   const { isAuthenticated } = useAuth()
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
 
-  const contenido = (
-    <>
+  const titulo = obtenerTexto(
+    receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
+    'Receta sin título',
+  )
+  const imagen = obtenerTexto(
+    receta?.imagenPrincipal ??
+      receta?.imagen ??
+      receta?.urlImagen ??
+      receta?.image,
+  )
+  const metadatos = [
+    {
+      etiqueta: 'Preparación',
+      valor: obtenerTexto(
+        receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime,
+        'No especificado',
+      ),
+    },
+    {
+      etiqueta: 'Cocción',
+      valor: obtenerTexto(
+        receta?.tiempoCoccion ?? receta?.cookingTime,
+        'No especificado',
+      ),
+    },
+    {
+      etiqueta: 'Porciones',
+      valor: obtenerTexto(
+        receta?.porciones ?? receta?.raciones ?? receta?.servings,
+        'No especificadas',
+      ),
+    },
+    {
+      etiqueta: 'Dificultad',
+      valor: obtenerTexto(
+        receta?.dificultad ?? receta?.difficulty,
+        'No especificada',
+      ),
+    },
+    {
+      etiqueta: 'Estado',
+      valor: obtenerTexto(
+        receta?.estadoPublicacion ?? receta?.estado,
+        'Sin publicar',
+      ),
+    },
+  ]
+
+  return (
+    <div className={styles.detalle}>
       <Link className={styles.enlaceVolver} to="/recetario">
         ← Volver al recetario
       </Link>
@@ -52,7 +103,7 @@ function RecetaDetallePage() {
         </p>
       )}
 
-      {!isLoading && !error && empty && (
+      {!isLoading && !error && (empty || !receta) && (
         <p className={styles.estado} role="status">
           No se encontró la receta solicitada.
         </p>
@@ -60,18 +111,10 @@ function RecetaDetallePage() {
 
       {!isLoading && !error && !empty && receta && (
         <>
-          <section className={styles.seccion}>
+          <section className={styles.seccion} aria-label={`Receta: ${titulo}`}>
             <article className={styles.contenidoPrincipal}>
               <div className={styles.encabezado}>
-                <h1>
-                  {obtenerTexto(
-                    receta.nombreReceta ??
-                      receta.titulo ??
-                      receta.nombre ??
-                      receta.title,
-                    'Receta sin título',
-                  )}
-                </h1>
+                <h1>{titulo}</h1>
                 {receta.descripcion || receta.resumen ? (
                   <p>{obtenerTexto(receta.descripcion ?? receta.resumen)}</p>
                 ) : null}
@@ -83,7 +126,8 @@ function RecetaDetallePage() {
                   {obtenerTexto(
                     receta.clasificacionTematica ??
                       receta.clasificacion ??
-                      receta.categoria,
+                      receta.categoria ??
+                      receta.theme,
                     'Sin clasificación',
                   )}
                 </p>
@@ -109,25 +153,8 @@ function RecetaDetallePage() {
               aria-label="Imagen y datos de la receta"
             >
               <div className={styles.imagenPrincipal}>
-                {receta.imagenPrincipal ||
-                receta.imagen ||
-                receta.urlImagen ||
-                receta.image ? (
-                  <img
-                    src={obtenerTexto(
-                      receta.imagenPrincipal ??
-                        receta.imagen ??
-                        receta.urlImagen ??
-                        receta.image,
-                    )}
-                    alt={obtenerTexto(
-                      receta.nombreReceta ??
-                        receta.titulo ??
-                        receta.nombre ??
-                        receta.title,
-                      'Imagen de la receta',
-                    )}
-                  />
+                {imagen ? (
+                  <img src={imagen} alt={titulo} />
                 ) : (
                   <p className={styles.imagenNoDisponible}>
                     Imagen de receta no disponible
@@ -144,42 +171,7 @@ function RecetaDetallePage() {
                   className={styles.metadatos}
                   aria-label="Información de la receta"
                 >
-                  {[
-                    [
-                      'Preparación',
-                      obtenerTexto(
-                        receta.tiempoPreparacion ??
-                          receta.tiempo ??
-                          receta.preparationTime,
-                        'No especificado',
-                      ),
-                    ],
-                    [
-                      'Cocción',
-                      obtenerTexto(
-                        receta.tiempoCoccion ?? receta.cookingTime,
-                        'No especificado',
-                      ),
-                    ],
-                    [
-                      'Porciones',
-                      obtenerTexto(
-                        receta.porciones ?? receta.raciones,
-                        'No especificadas',
-                      ),
-                    ],
-                    [
-                      'Dificultad',
-                      obtenerTexto(receta.dificultad, 'No especificada'),
-                    ],
-                    [
-                      'Estado',
-                      obtenerTexto(
-                        receta.estado ?? receta.estadoPublicacion,
-                        'No especificado',
-                      ),
-                    ],
-                  ].map(([etiqueta, valor]) => (
+                  {metadatos.map(({ etiqueta, valor }) => (
                     <li className={styles.metadato} key={etiqueta}>
                       <span className={styles.etiquetaMetadato}>
                         {etiqueta}
@@ -213,12 +205,6 @@ function RecetaDetallePage() {
           </nav>
         </>
       )}
-    </>
-  )
-
-  return (
-    <div className={styles.detalle}>
-      {contenido}
     </div>
   )
 }

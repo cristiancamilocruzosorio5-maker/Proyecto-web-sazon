@@ -11,21 +11,11 @@ function validarDatosJson(data) {
     }
   }
 
-  if (data === null || typeof data !== 'object') {
-    return null
-  }
-
+  if (data === null || typeof data !== 'object') return null
   return data
 }
 
-function obtenerLista(data) {
-  const datos = validarDatosJson(data)
-  if (Array.isArray(datos)) return datos
-  if (Array.isArray(datos?.recetas)) return datos.recetas
-  return null
-}
-
-function obtenerValorLista(data, propiedad) {
+function obtenerLista(data, propiedad = 'recetas') {
   const datos = validarDatosJson(data)
   if (Array.isArray(datos)) return datos
   if (Array.isArray(datos?.[propiedad])) return datos[propiedad]
@@ -43,6 +33,20 @@ function esObjetoRecetaValido(receta) {
     !Array.isArray(receta) &&
     ('id' in receta || 'nombreReceta' in receta || 'titulo' in receta)
   )
+}
+
+async function buscarRecetaPorId(id) {
+  try {
+    const response = await axiosClient.get(
+      `/recetas/${encodeURIComponent(id)}`,
+    )
+    const receta = validarDatosJson(response.data)
+    if (esObjetoRecetaValido(receta)) return receta
+  } catch {
+    return buscarRecetaLocal(id)
+  }
+
+  return buscarRecetaLocal(id)
 }
 
 export const recetaServicio = {
@@ -82,17 +86,11 @@ export const recetaServicio = {
   },
 
   async buscarPorId(id) {
-    try {
-      const response = await axiosClient.get(`/recetas/${encodeURIComponent(id)}`)
-      const receta = validarDatosJson(response.data)
-      return esObjetoRecetaValido(receta) ? receta : buscarRecetaLocal(id)
-    } catch {
-      return buscarRecetaLocal(id)
-    }
+    return buscarRecetaPorId(id)
   },
 
   async obtenerReceta(id) {
-    return this.buscarPorId(id)
+    return buscarRecetaPorId(id)
   },
 
   async crearReceta(receta) {
@@ -119,13 +117,13 @@ export const recetaServicio = {
       const response = await axiosClient.get(
         `/recetas/${encodeURIComponent(id)}/ingredientes`,
       )
-      const ingredientes = obtenerValorLista(response.data, 'ingredientes')
+      const ingredientes = obtenerLista(response.data, 'ingredientes')
       if (ingredientes) return ingredientes
     } catch {
-      // The recipe endpoint remains the local-compatible source of ingredients.
+      // Si falla el endpoint dedicado, se consulta la receta local o remota.
     }
 
-    const receta = await this.buscarPorId(id)
+    const receta = await buscarRecetaPorId(id)
     return Array.isArray(receta?.ingredientes) ? receta.ingredientes : []
   },
 
@@ -134,14 +132,15 @@ export const recetaServicio = {
       const response = await axiosClient.get(
         `/recetas/${encodeURIComponent(id)}/pasos`,
       )
-      const pasos = obtenerValorLista(response.data, 'pasos')
+      const pasos = obtenerLista(response.data, 'pasos')
       if (pasos) return pasos
     } catch {
-      // The recipe endpoint remains the local-compatible source of preparation steps.
+      // Si falla el endpoint dedicado, se consulta la receta local o remota.
     }
 
-    const receta = await this.buscarPorId(id)
-    const pasos = receta?.pasosPreparacion ?? receta?.pasos ?? receta?.instrucciones
+    const receta = await buscarRecetaPorId(id)
+    const pasos =
+      receta?.pasosPreparacion ?? receta?.pasos ?? receta?.instrucciones
     return Array.isArray(pasos) ? pasos : []
   },
 }

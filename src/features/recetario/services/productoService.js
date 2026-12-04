@@ -18,12 +18,15 @@ function validarDatosJson(data) {
   return datos
 }
 
+const RECURSO = '/productos'
+
 export const productoServicio = {
   async obtenerProductos() {
     try {
-      const response = await axiosClient.get('/productos')
+      const response = await axiosClient.get(RECURSO)
       const datos = validarDatosJson(response.data)
-      return Array.isArray(datos) ? datos : []
+      if (Array.isArray(datos)) return datos
+      return Array.isArray(datos?.productos) ? datos.productos : []
     } catch {
       return []
     }
@@ -31,8 +34,9 @@ export const productoServicio = {
 
   async buscarProductoPorId(id) {
     try {
-      const response = await axiosClient.get(`/productos/${encodeURIComponent(id)}`)
-      return validarDatosJson(response.data)
+      const response = await axiosClient.get(`${RECURSO}/${encodeURIComponent(id)}`)
+      const datos = validarDatosJson(response.data)
+      return datos?.producto ?? datos
     } catch {
       return null
     }

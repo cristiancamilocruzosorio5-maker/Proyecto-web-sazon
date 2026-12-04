@@ -11,27 +11,37 @@ function obtenerNumeroPaso(paso, indice) {
 }
 
 function normalizarYOrdenarPasos(pasos) {
-  return [...pasos]
+  return pasos
     .map((paso, indice) => {
       if (typeof paso === 'string' || typeof paso === 'number') {
         return {
-          id: `paso-${indice + 1}`,
-          numeroPaso: indice + 1,
-          descripcion: String(paso).trim(),
+          valor: {
+            id: `paso-${indice + 1}`,
+            numeroPaso: indice + 1,
+            descripcion: String(paso).trim(),
+          },
+          indiceOriginal: indice,
         }
       }
 
-      const descripcion =
-        paso?.descripcion ?? paso?.instruccion ?? paso?.texto ?? ''
-
       return {
-        ...paso,
-        numeroPaso: obtenerNumeroPaso(paso, indice),
-        descripcion: String(descripcion).trim(),
+        valor: {
+          ...paso,
+          numeroPaso: obtenerNumeroPaso(paso, indice),
+          descripcion: String(
+            paso?.descripcion ?? paso?.instruccion ?? paso?.texto ?? '',
+          ).trim(),
+        },
+        indiceOriginal: indice,
       }
     })
-    .filter((paso) => paso.descripcion !== '')
-    .sort((pasoA, pasoB) => pasoA.numeroPaso - pasoB.numeroPaso)
+    .filter(({ valor }) => valor.descripcion !== '')
+    .sort(
+      (pasoA, pasoB) =>
+        pasoA.valor.numeroPaso - pasoB.valor.numeroPaso ||
+        pasoA.indiceOriginal - pasoB.indiceOriginal,
+    )
+    .map(({ valor }) => valor)
 }
 
 function usePasosReceta(recetaId) {
@@ -57,7 +67,9 @@ function usePasosReceta(recetaId) {
       .then((resultado) => {
         if (!active) return
 
-        const listaPasos = Array.isArray(resultado) ? resultado : resultado?.pasos
+        const listaPasos = Array.isArray(resultado)
+          ? resultado
+          : resultado?.pasos
         if (!Array.isArray(listaPasos)) {
           throw new Error('La respuesta de pasos tiene un formato inválido.')
         }
@@ -88,7 +100,10 @@ function usePasosReceta(recetaId) {
     }
   }, [recetaId])
 
-  if (!recetaId) return { pasos: [], isLoading: false, error: null, empty: true }
+  if (!recetaId) {
+    return { pasos: [], isLoading: false, error: null, empty: true }
+  }
+
   if (resultadoActual.recetaId !== recetaId) {
     return { pasos: [], isLoading: true, error: null, empty: false }
   }
