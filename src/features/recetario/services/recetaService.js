@@ -1,4 +1,5 @@
 import axiosClient from '@/core/api/axiosClient'
+import { validarEstado } from '@/features/recetario/utils/validarEstado'
 import { recetas as recetasLocales } from '@/features/recetario/services/recetas'
 
 function validarDatosJson(data) {
@@ -35,30 +36,45 @@ function buscarRecetaLocal(id) {
   return recetasLocales.find((receta) => String(receta.id) === String(id)) ?? null
 }
 
+function esObjetoRecetaValido(receta) {
+  return (
+    receta !== null &&
+    typeof receta === 'object' &&
+    !Array.isArray(receta) &&
+    ('id' in receta || 'nombreReceta' in receta || 'titulo' in receta)
+  )
+}
+
 export const recetaServicio = {
-  async listarTodas() {
+  async listarTodas(params = {}) {
     try {
-      const response = await axiosClient.get('/recetas')
+      const response = await axiosClient.get('/recetas', { params })
       return obtenerLista(response.data) ?? recetasLocales
     } catch {
       return recetasLocales
     }
   },
 
-  async buscarPorTexto(texto) {
+  async buscarPorTexto(termino = '', params = {}) {
+    const consulta = String(termino).trim()
+    const queryParams = {
+      ...params,
+      ...(consulta
+        ? { busqueda: consulta, q: consulta, search: consulta }
+        : {}),
+    }
+
     try {
-      const response = await axiosClient.get('/recetas', {
-        params: { busqueda: texto },
-      })
+      const response = await axiosClient.get('/recetas', { params: queryParams })
       return obtenerLista(response.data) ?? recetasLocales
     } catch {
       return recetasLocales
     }
   },
 
-  async obtenerRecetas() {
+  async obtenerRecetas(params = {}) {
     try {
-      const response = await axiosClient.get('/recetas')
+      const response = await axiosClient.get('/recetas', { params })
       return obtenerLista(response.data) ?? recetasLocales
     } catch {
       return recetasLocales
@@ -69,7 +85,7 @@ export const recetaServicio = {
     try {
       const response = await axiosClient.get(`/recetas/${encodeURIComponent(id)}`)
       const receta = validarDatosJson(response.data)
-      return receta && !Array.isArray(receta) ? receta : buscarRecetaLocal(id)
+      return esObjetoRecetaValido(receta) ? receta : buscarRecetaLocal(id)
     } catch {
       return buscarRecetaLocal(id)
     }
@@ -80,12 +96,21 @@ export const recetaServicio = {
   },
 
   async crearReceta(receta) {
+    if (!validarEstado(receta.estado)) {
+      throw new Error('El estado de la receta no es válido.')
+    }
     const response = await axiosClient.post('/recetas', receta)
     return response.data
   },
 
   async actualizarReceta(id, receta) {
-    const response = await axiosClient.put(`/recetas/${encodeURIComponent(id)}`, receta)
+    if (!validarEstado(receta.estado)) {
+      throw new Error('El estado de la receta no es válido.')
+    }
+    const response = await axiosClient.put(
+      `/recetas/${encodeURIComponent(id)}`,
+      receta,
+    )
     return response.data
   },
 

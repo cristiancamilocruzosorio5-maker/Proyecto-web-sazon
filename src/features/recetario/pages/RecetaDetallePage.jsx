@@ -61,7 +61,7 @@ function RecetaDetallePage() {
       {!isLoading && !error && !empty && receta && (
         <>
           <section className={styles.seccion}>
-            <div className={styles.contenidoPrincipal}>
+            <article className={styles.contenidoPrincipal}>
               <div className={styles.encabezado}>
                 <h1>
                   {obtenerTexto(
@@ -102,9 +102,9 @@ function RecetaDetallePage() {
                   </p>
                 </section>
               ) : null}
-            </div>
+            </article>
 
-            <aside
+            <section
               className={styles.panelLateral}
               aria-label="Imagen y datos de la receta"
             >
@@ -189,7 +189,7 @@ function RecetaDetallePage() {
                   ))}
                 </ul>
               </section>
-            </aside>
+            </section>
           </section>
 
           <nav className={styles.acciones} aria-label="Acciones de receta">
@@ -217,9 +217,9 @@ function RecetaDetallePage() {
   )
 
   return (
-    <article className={styles.detalle}>
+    <div className={styles.detalle}>
       {contenido}
-    </article>
+    </div>
   )
 }
 
