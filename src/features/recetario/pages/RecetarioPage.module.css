@@ -24,6 +24,22 @@
 
 .detailLink:hover {
   color: var(--color-primary);
+  gap: var(--space-lg);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.header p {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.placeholderCard {
   border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
   border-radius: var(--radius-md);
   background: var(--color-surface);

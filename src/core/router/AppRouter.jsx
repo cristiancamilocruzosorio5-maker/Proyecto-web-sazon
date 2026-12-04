@@ -12,6 +12,7 @@ const PerfilPage = lazy(() => import('@/features/auth/pages/PerfilPage'))
 
 const CatalogoPage = lazy(() => import('@/features/catalogo/pages/CatalogoPage'))
 const RecetarioPage = lazy(() => import('@/features/recetario/pages/RecetarioPage'))
+const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
 const RecetaDetallePage = lazy(() => import('@/features/recetario/pages/RecetaDetallePage'))
 const RecetaEditorPage = lazy(() => import('@/features/recetario/pages/RecetaEditorPage'))
 const ModoCocinaPage = lazy(() => import('@/features/recetario/pages/ModoCocinaPage'))

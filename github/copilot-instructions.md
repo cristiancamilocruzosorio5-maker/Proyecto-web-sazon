@@ -15,6 +15,13 @@ Tienes acceso al servidor MCP de Engram para mantener contexto entre sesiones.
 - **Al terminar un hito, resolver un bug o tomar una decisión técnica:** Usa `mem_save` para registrar un resumen claro y estructurado del cambio o decisión tomada.
 - **Formato del hito:** Incluye siempre el módulo afectado (`src/features/<equipo>/` o `src/core/`), el problema o requerimiento resuelto y la decisión técnica tomada.
 
+## Protocolo Conciso y Atajos Engram
+- **Respuestas:** Cuando edites archivos existentes, muestra únicamente los bloques modificados o aplica el cambio directo sin imprimir todo el archivo en pantalla.
+- **Estilo de respuesta:** Directo, técnico, sin saludos ni explicaciones redundantes. Ve al código o al dato concreto.
+- **Atajo `/sync` o "sync":** Ejecuta `mem_context` en Engram y devuelve en máximo 5 viñetas el estado actual y pendientes del proyecto.
+- **Atajo `/save <nota>` o "save:":** Guarda de inmediato en Engram (`mem_save`) la decisión técnica indicada y responde solo `OK [id]`.
+- **Atajo `/close` o "cierre":** Ejecuta `mem_session_summary` con lo completado, decisiones y pendientes, y responde solo `Sesión guardada`.
+
 
 
 ## 1. Arquitectura y Encarpetado (Core + Features)
