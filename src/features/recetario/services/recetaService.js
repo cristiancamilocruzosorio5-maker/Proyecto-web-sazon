@@ -11,26 +11,11 @@ function validarDatosJson(data) {
     }
   }
 
-  return data !== null && typeof data === 'object' ? data : null
+  if (data === null || typeof data !== 'object') return null
+  return data
 }
 
-function esObjetoRecetaValido(data) {
-  return (
-    data !== null &&
-    typeof data === 'object' &&
-    !Array.isArray(data) &&
-    ('id' in data || 'nombreReceta' in data || 'titulo' in data)
-  )
-}
-
-function obtenerListaRecetas(data) {
-  const datos = validarDatosJson(data)
-  if (Array.isArray(datos)) return datos
-  if (Array.isArray(datos?.recetas)) return datos.recetas
-  return null
-}
-
-function obtenerLista(data, propiedad) {
+function obtenerLista(data, propiedad = 'recetas') {
   const datos = validarDatosJson(data)
   if (Array.isArray(datos)) return datos
   if (Array.isArray(datos?.[propiedad])) return datos[propiedad]
@@ -41,6 +26,15 @@ function buscarRecetaLocal(id) {
   return recetasLocales.find((receta) => String(receta.id) === String(id)) ?? null
 }
 
+function esObjetoRecetaValido(receta) {
+  return (
+    receta !== null &&
+    typeof receta === 'object' &&
+    !Array.isArray(receta) &&
+    ('id' in receta || 'nombreReceta' in receta || 'titulo' in receta)
+  )
+}
+
 async function buscarRecetaPorId(id) {
   try {
     const response = await axiosClient.get(
@@ -49,7 +43,7 @@ async function buscarRecetaPorId(id) {
     const receta = validarDatosJson(response.data)
     if (esObjetoRecetaValido(receta)) return receta
   } catch {
-    // El respaldo local permite consultar recetas sin un servidor API activo.
+    return buscarRecetaLocal(id)
   }
 
   return buscarRecetaLocal(id)
@@ -59,7 +53,7 @@ export const recetaServicio = {
   async listarTodas(params = {}) {
     try {
       const response = await axiosClient.get('/recetas', { params })
-      return obtenerListaRecetas(response.data) ?? recetasLocales
+      return obtenerLista(response.data) ?? recetasLocales
     } catch {
       return recetasLocales
     }
@@ -69,14 +63,23 @@ export const recetaServicio = {
     const consulta = String(termino).trim()
     const queryParams = {
       ...params,
-      ...(consulta ? { q: consulta, search: consulta } : {}),
+      ...(consulta
+        ? { busqueda: consulta, q: consulta, search: consulta }
+        : {}),
     }
 
     try {
-      const response = await axiosClient.get('/recetas', {
-        params: queryParams,
-      })
-      return obtenerListaRecetas(response.data) ?? recetasLocales
+      const response = await axiosClient.get('/recetas', { params: queryParams })
+      return obtenerLista(response.data) ?? recetasLocales
+    } catch {
+      return recetasLocales
+    }
+  },
+
+  async obtenerRecetas(params = {}) {
+    try {
+      const response = await axiosClient.get('/recetas', { params })
+      return obtenerLista(response.data) ?? recetasLocales
     } catch {
       return recetasLocales
     }
@@ -84,15 +87,6 @@ export const recetaServicio = {
 
   async buscarPorId(id) {
     return buscarRecetaPorId(id)
-  },
-
-  async obtenerRecetas(params = {}) {
-    try {
-      const response = await axiosClient.get('/recetas', { params })
-      return obtenerListaRecetas(response.data) ?? recetasLocales
-    } catch {
-      return recetasLocales
-    }
   },
 
   async obtenerReceta(id) {
@@ -126,7 +120,7 @@ export const recetaServicio = {
       const ingredientes = obtenerLista(response.data, 'ingredientes')
       if (ingredientes) return ingredientes
     } catch {
-      // Si el endpoint dedicado no responde, se consulta la receta.
+      // Si falla el endpoint dedicado, se consulta la receta local o remota.
     }
 
     const receta = await buscarRecetaPorId(id)
@@ -141,7 +135,7 @@ export const recetaServicio = {
       const pasos = obtenerLista(response.data, 'pasos')
       if (pasos) return pasos
     } catch {
-      // Si el endpoint dedicado no responde, se consulta la receta.
+      // Si falla el endpoint dedicado, se consulta la receta local o remota.
     }
 
     const receta = await buscarRecetaPorId(id)

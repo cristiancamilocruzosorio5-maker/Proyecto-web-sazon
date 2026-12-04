@@ -28,7 +28,7 @@ function obtenerTexto(valor, alternativo = '') {
       alternativo,
     )
   }
-  return alternativo
+  return String(valor)
 }
 
 function RecetaDetallePage() {
@@ -38,10 +38,7 @@ function RecetaDetallePage() {
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
 
   const titulo = obtenerTexto(
-    receta?.nombreReceta ??
-      receta?.titulo ??
-      receta?.nombre ??
-      receta?.title,
+    receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
     'Receta sin título',
   )
   const imagen = obtenerTexto(
@@ -54,9 +51,7 @@ function RecetaDetallePage() {
     {
       etiqueta: 'Preparación',
       valor: obtenerTexto(
-        receta?.tiempoPreparacion ??
-          receta?.tiempo ??
-          receta?.preparationTime,
+        receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime,
         'No especificado',
       ),
     },
@@ -91,7 +86,7 @@ function RecetaDetallePage() {
   ]
 
   return (
-    <article className={styles.detalle}>
+    <div className={styles.detalle}>
       <Link className={styles.enlaceVolver} to="/recetario">
         ← Volver al recetario
       </Link>
@@ -116,27 +111,17 @@ function RecetaDetallePage() {
 
       {!isLoading && !error && !empty && receta && (
         <>
-          <section className={styles.seccion} aria-labelledby="receta-titulo">
-            <div className={styles.contenidoPrincipal}>
+          <section className={styles.seccion} aria-label={`Receta: ${titulo}`}>
+            <article className={styles.contenidoPrincipal}>
               <div className={styles.encabezado}>
-                <h1 id="receta-titulo">{titulo}</h1>
+                <h1>{titulo}</h1>
                 {receta.descripcion || receta.resumen ? (
                   <p>{obtenerTexto(receta.descripcion ?? receta.resumen)}</p>
                 ) : null}
-                <p>
-                  Estado:{' '}
-                  {obtenerTexto(
-                    receta.estadoPublicacion ?? receta.estado,
-                    'Sin publicar',
-                  )}
-                </p>
               </div>
 
-              <section
-                className={styles.seccionContenido}
-                aria-labelledby="clasificacion-titulo"
-              >
-                <h2 id="clasificacion-titulo">Clasificación temática</h2>
+              <section className={styles.seccionContenido}>
+                <h2>Clasificación temática</h2>
                 <p>
                   {obtenerTexto(
                     receta.clasificacionTematica ??
@@ -152,11 +137,8 @@ function RecetaDetallePage() {
               <RecetaPasos recetaId={id} />
 
               {receta.notas || receta.consejos || receta.contenido ? (
-                <section
-                  className={styles.seccionContenido}
-                  aria-labelledby="notas-titulo"
-                >
-                  <h2 id="notas-titulo">Notas adicionales</h2>
+                <section className={styles.seccionContenido}>
+                  <h2>Notas adicionales</h2>
                   <p>
                     {obtenerTexto(
                       receta.notas ?? receta.consejos ?? receta.contenido,
@@ -164,9 +146,9 @@ function RecetaDetallePage() {
                   </p>
                 </section>
               ) : null}
-            </div>
+            </article>
 
-            <aside
+            <section
               className={styles.panelLateral}
               aria-label="Imagen y datos de la receta"
             >
@@ -194,14 +176,12 @@ function RecetaDetallePage() {
                       <span className={styles.etiquetaMetadato}>
                         {etiqueta}
                       </span>
-                      <strong className={styles.valorMetadato}>
-                        {valor}
-                      </strong>
+                      <strong className={styles.valorMetadato}>{valor}</strong>
                     </li>
                   ))}
                 </ul>
               </section>
-            </aside>
+            </section>
           </section>
 
           <nav className={styles.acciones} aria-label="Acciones de receta">
@@ -225,7 +205,7 @@ function RecetaDetallePage() {
           </nav>
         </>
       )}
-    </article>
+    </div>
   )
 }
 

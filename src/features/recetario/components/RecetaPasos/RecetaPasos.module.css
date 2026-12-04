@@ -1,14 +1,22 @@
 .recetaPasos {
   display: grid;
   gap: var(--space-md);
+  width: 100%;
   min-width: 0;
   overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.recetaPasos h2 {
+  font-size: var(--text-lg);
 }
 
 .listaPasos {
   display: grid;
   gap: var(--space-md);
+  width: 100%;
   min-width: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -20,6 +28,7 @@
   gap: var(--space-md);
   min-width: 0;
   padding: var(--space-md);
+  border: 1px solid var(--color-bg-secondary);
   border-radius: var(--radius-md);
   background-color: var(--color-bg-main);
 }
@@ -27,11 +36,12 @@
 .numeroPaso {
   display: grid;
   place-items: center;
-  width: 2rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--radius-full);
   background-color: var(--color-primary);
   color: var(--color-surface);
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -44,9 +54,13 @@
 }
 
 .estado {
-  margin: 0;
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-main);
   color: var(--color-text-muted);
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .estadoError {

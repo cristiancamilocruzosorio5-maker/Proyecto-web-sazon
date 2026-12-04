@@ -5,10 +5,7 @@ function RecetaPasos({ recetaId }) {
   const { pasos, isLoading, error, empty } = usePasosReceta(recetaId)
 
   return (
-    <section
-      className={styles.recetaPasos}
-      aria-labelledby="receta-pasos-titulo"
-    >
+    <section className={styles.recetaPasos} aria-labelledby="receta-pasos-titulo">
       <h2 id="receta-pasos-titulo">Preparación</h2>
 
       {isLoading && (
