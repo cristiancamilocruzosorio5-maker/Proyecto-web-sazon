@@ -60,6 +60,16 @@ export const recetaServicio = {
     return recetasLocales.find((r) => String(r.id) === String(id)) ?? null;
   },
 
+  async buscarPorTexto(termino = '', params = {}) {
+    const consulta = String(termino).trim();
+    const queryParams = {
+      ...params,
+      ...(consulta ? { q: consulta, search: consulta } : {}),
+    };
+    const response = await axiosClient.get('/recetas', { params: queryParams });
+    return response.data;
+  },
+
   async obtenerRecetas(params = {}) {
     try {
       const response = await axiosClient.get('/recetas', { params });
