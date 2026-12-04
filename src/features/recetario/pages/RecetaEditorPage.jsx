@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Alerta from '@/features/recetario/components/Alerta/Alerta'
+import EditorIngredientes from '@/features/recetario/components/EditorIngredientes/EditorIngredientes'
 import EditorPasos from '@/features/recetario/components/EditorPasos/EditorPasos'
 import RecetaFormulario from '@/features/recetario/components/RecetaFormulario/RecetaFormulario'
+import usePrecargaIngredientes from '@/features/recetario/hooks/usePrecargaIngredientes'
 import useRecetaEditor from '@/features/recetario/hooks/useRecetaEditor'
+import { construirRecetaConIngredientes } from '@/features/recetario/utils/construirRecetaConIngredientes'
 import { construirPasosNumerados } from '@/features/recetario/utils/ordenarPasos'
 import styles from './RecetaEditorPage.module.css'
 
@@ -12,14 +15,19 @@ function RecetaEditorPage() {
   const { receta, isLoading, error, success, cargarReceta, guardarReceta } = useRecetaEditor()
   const [pasos, setPasos] = useState([''])
   const [pasosFinales, setPasosFinales] = useState(null)
+  const [ingredientes, setIngredientes] = useState([])
   const isEditing = Boolean(id)
+  const navigate = useNavigate()
+  const precarga = usePrecargaIngredientes(id, setIngredientes)
 
   useEffect(() => {
     if (id) cargarReceta(id)
   }, [id, cargarReceta])
 
   async function handleSubmit(datos) {
-    await guardarReceta(datos, id)
+    const guardado = await guardarReceta(construirRecetaConIngredientes(datos, ingredientes), id)
+    if (guardado && isEditing) navigate(`/recetas/${id}`)
+    if (guardado && !isEditing) setIngredientes([])
   }
 
   function guardarPreparacion(event) {
@@ -52,6 +60,8 @@ function RecetaEditorPage() {
         />
       )}
 
+      <EditorIngredientes ingredientes={ingredientes} setIngredientes={setIngredientes} precarga={precarga} />
+      
       <form className={styles.formulario} onSubmit={guardarPreparacion}>
         <EditorPasos pasos={pasos} onChange={actualizarPasos} />
         <button className={styles.botonGuardar} type="submit" disabled={pasos.length === 0}>
