@@ -5,7 +5,9 @@ function obtenerNumeroPaso(paso, indice) {
   const numero =
     paso?.numeroPaso ?? paso?.orden ?? paso?.numero ?? paso?.pasoNumero ?? indice + 1
   const numeroNormalizado = Number(numero)
-  return Number.isFinite(numeroNormalizado) ? numeroNormalizado : indice + 1
+  return Number.isFinite(numeroNormalizado) && numeroNormalizado > 0
+    ? numeroNormalizado
+    : indice + 1
 }
 
 function normalizarYOrdenarPasos(pasos) {
@@ -13,8 +15,9 @@ function normalizarYOrdenarPasos(pasos) {
     .map((paso, indice) => {
       if (typeof paso === 'string' || typeof paso === 'number') {
         return {
+          id: `paso-${indice + 1}`,
           numeroPaso: indice + 1,
-          descripcion: String(paso),
+          descripcion: String(paso).trim(),
         }
       }
 
@@ -24,9 +27,10 @@ function normalizarYOrdenarPasos(pasos) {
       return {
         ...paso,
         numeroPaso: obtenerNumeroPaso(paso, indice),
-        descripcion: String(descripcion),
+        descripcion: String(descripcion).trim(),
       }
     })
+    .filter((paso) => paso.descripcion !== '')
     .sort((pasoA, pasoB) => pasoA.numeroPaso - pasoB.numeroPaso)
 }
 
@@ -42,8 +46,10 @@ function usePasosReceta(recetaId) {
   useEffect(() => {
     let active = true
 
-    if (!recetaId) return () => {
-      active = false
+    if (!recetaId) {
+      return () => {
+        active = false
+      }
     }
 
     recetaServicio
@@ -88,7 +94,7 @@ function usePasosReceta(recetaId) {
   }
 
   return {
-    pasos: normalizarYOrdenarPasos(resultadoActual.pasos),
+    pasos: resultadoActual.pasos,
     isLoading: resultadoActual.isLoading,
     error: resultadoActual.error,
     empty: resultadoActual.empty,
