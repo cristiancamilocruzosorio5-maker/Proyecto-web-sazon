@@ -1,0 +1,64 @@
+.recetaPasos {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.recetaPasos h2 {
+  font-size: var(--text-lg);
+}
+
+.listaPasos {
+  display: grid;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  list-style: none;
+}
+
+.paso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.numeroPaso {
+  display: grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.descripcionPaso {
+  min-width: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.estado {
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-main);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.estadoError {
+  color: var(--color-danger);
+}

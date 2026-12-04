@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
+import RecetaPasos from '@/features/recetario/components/RecetaPasos/RecetaPasos'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
 
@@ -24,7 +25,6 @@ function RecetaDetallePage() {
   const tiempoPreparacion =
     receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime
   const tiempoCoccion = receta?.tiempoCoccion ?? receta?.cookingTime
-  const pasos = receta?.pasosPreparacion ?? receta?.pasos ?? receta?.instrucciones
   const notas = receta?.notas ?? receta?.consejos ?? receta?.contenido
   const metadatos = [
     {
@@ -91,23 +91,7 @@ function RecetaDetallePage() {
             </section>
 
             <RecetaIngredientes recetaId={id} />
-
-            {pasos && (
-              <section className={styles.seccionContenido} aria-labelledby="preparacion-titulo">
-                <h2 id="preparacion-titulo">Preparación</h2>
-                {Array.isArray(pasos) ? (
-                  <ol>
-                    {pasos.map((paso, indice) => (
-                      <li key={`${indice}-${obtenerTexto(paso, '')}`}>
-                        {obtenerTexto(paso, '')}
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  <p>{obtenerTexto(pasos, '')}</p>
-                )}
-              </section>
-            )}
+            <RecetaPasos recetaId={id} />
 
             {notas && (
               <section className={styles.seccionContenido} aria-labelledby="notas-titulo">
