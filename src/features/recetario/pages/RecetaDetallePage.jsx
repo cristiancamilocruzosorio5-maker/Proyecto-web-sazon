@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { useAuth } from '@/core/context/useAuth'
 import RecetaIngredientes from '@/features/recetario/components/RecetaIngredientes/RecetaIngredientes'
 import useRecetaDetalle from '@/features/recetario/hooks/useRecetaDetalle.js'
 import styles from '@/features/recetario/pages/RecetaDetallePage.module.css'
@@ -12,14 +13,22 @@ function obtenerTexto(valor, alternativo) {
   return String(valor)
 }
 
+function obtenerTextoPaso(paso) {
+  if (typeof paso === 'string' || typeof paso === 'number') return String(paso)
+  return obtenerTexto(paso?.descripcion ?? paso?.instruccion ?? paso?.texto, '')
+}
+
 function RecetaDetallePage() {
   const { id } = useParams()
+  const location = useLocation()
+  const { isAuthenticated } = useAuth()
   const { receta, isLoading, error, empty } = useRecetaDetalle(id)
 
   const titulo = obtenerTexto(
     receta?.nombreReceta ?? receta?.titulo ?? receta?.nombre ?? receta?.title,
     'Receta sin título',
   )
+  const descripcion = obtenerTexto(receta?.descripcion, '')
   const imagen = receta?.imagenPrincipal ?? receta?.imagen ?? receta?.urlImagen ?? receta?.image
   const tiempoPreparacion =
     receta?.tiempoPreparacion ?? receta?.tiempo ?? receta?.preparationTime
@@ -74,7 +83,8 @@ function RecetaDetallePage() {
           <div className={styles.contenidoPrincipal}>
             <div className={styles.encabezado}>
               <h1 id="receta-titulo">{titulo}</h1>
-              {receta.descripcion && <p>{obtenerTexto(receta.descripcion, '')}</p>}
+              {descripcion && <p>{descripcion}</p>}
+              <p>Estado: {receta.estadoPublicacion ?? receta.estado ?? 'Sin publicar'}</p>
             </div>
 
             <section className={styles.seccionContenido} aria-labelledby="clasificacion-titulo">
@@ -98,8 +108,8 @@ function RecetaDetallePage() {
                 {Array.isArray(pasos) ? (
                   <ol>
                     {pasos.map((paso, indice) => (
-                      <li key={`${indice}-${obtenerTexto(paso, '')}`}>
-                        {obtenerTexto(paso, '')}
+                      <li key={paso?.id ?? paso?.numeroPaso ?? `${indice}-${obtenerTextoPaso(paso)}`}>
+                        {obtenerTextoPaso(paso)}
                       </li>
                     ))}
                   </ol>
@@ -115,6 +125,20 @@ function RecetaDetallePage() {
                 <p>{obtenerTexto(notas, '')}</p>
               </section>
             )}
+
+            <Link
+              className={styles.botonCocina}
+              to={isAuthenticated ? `/recetas/${encodeURIComponent(id)}/editar` : '/login'}
+              state={isAuthenticated ? undefined : { from: location }}
+            >
+              Editar receta
+            </Link>
+            <Link
+              className={styles.botonCocina}
+              to={`/recetas/${encodeURIComponent(id)}/cocina`}
+            >
+              Iniciar modo cocina
+            </Link>
           </div>
 
           <aside className={styles.panelLateral} aria-label="Imagen y datos de la receta">

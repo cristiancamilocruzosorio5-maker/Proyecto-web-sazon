@@ -75,6 +75,6 @@ export const recetaServicio = {
       return Array.isArray(receta.ingredientes) ? receta.ingredientes : []
     }
 
-    throw new Error('No fue posible obtener los ingredientes de la receta.')
+    return []
   },
 }
