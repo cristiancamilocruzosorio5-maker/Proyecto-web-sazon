@@ -1,0 +1,17 @@
+
+.pagina {
+  width: 100%;
+  padding: var(--space-md);
+}
+
+.encabezado {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-display);
+  color: var(--color-green-night);
+}
+
+@media (min-width: 1024px) {
+  .pagina {
+    padding: var(--space-lg);
+  }
+}
