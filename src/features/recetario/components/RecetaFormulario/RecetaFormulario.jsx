@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import styles from './RecetaFormulario.module.css'
 
+const DESCRIPTION_MAX_LENGTH = 1000
+const descriptionMaxLabel = DESCRIPTION_MAX_LENGTH.toLocaleString('es-CO')
+
 const emptyValues = {
   nombreReceta: '',
   descripcion: '',
@@ -50,14 +53,19 @@ function RecetaFormulario({ initialValues, isLoading, onSubmit, submitLabel }) {
 
           <label htmlFor="descripcion">Descripción</label>
           <textarea
+            aria-describedby="descripcion-ayuda"
             id="descripcion"
-            maxLength="1000"
+            maxLength={DESCRIPTION_MAX_LENGTH}
             name="descripcion"
             onChange={handleChange}
             required
             rows="4"
             value={values.descripcion}
           />
+          <p aria-live="polite" className={styles.descriptionHint} id="descripcion-ayuda">
+            Máximo {descriptionMaxLabel} caracteres ·{' '}
+            {values.descripcion.length.toLocaleString('es-CO')}/{descriptionMaxLabel} escritos
+          </p>
 
           <div className={styles.gridCampos}>
             <div className={styles.campo}>
